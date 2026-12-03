@@ -1,0 +1,20 @@
+Part,Issue,Decision
+1 Exploration,Repeated measures (~9 samples per donor),Mixed model or one sample per donor in analyses
+1 Exploration,Age bimodal (25-37 / 55-67),Age group used as main age variable
+2a Missing values,BMI (2) and weight (6) equal to 0,Set to NaN
+2e Missing values,9 proteins with > 50% missing (old assay names),"Removed: 1,481 -> 1,472 proteins"
+2e Missing values,30 proteins with structural NaN (4.6-18%),"Kept, no imputation"
+2d/2e Missing values,Values below LOD,Kept as numerical values; proteins > 50% below LOD flagged (lod_flag)
+2e Missing values,Metadata variables > 50% missing,"Kept, only for subcohort analyses"
+2e Missing values,0.0 in anti-CCP3 / RF tests,Kept as true measurements
+3 Outliers,Statistical outliers in hs-CRP and NPX,Kept (no evidence of technical errors)
+3 Outliers,hs-CRP at 0.3 and 10 mg/L,"Kept, flagged for sensitivity analysis"
+4a Normalisation,"NPX normalised within plates, not between batches",Batch correction (6e)
+4b Transformation,NPX already log2,No additional transformation
+4b Transformation,hs-CRP strongly right-skewed,log10 transformation (log10_crp)
+5 Standardisation,Different spread per protein,"z-score only for PCA/ML, inside the ML pipeline"
+5c Data leakage,Repeated measures and preprocessing,Split per donor; scaler fitted on training data only
+6e Batch correction,"Strong batch effect, confounded with age group and sex","Batch removed with protected age group, sex and CMV status"
+7 Final dataset,Statistical models,proteins_clean + batch as covariate
+7 Final dataset,PCA / figures,proteins_batch_corrected
+7 Final dataset,Machine learning,proteins_clean (complete proteins) + batch one-hot
